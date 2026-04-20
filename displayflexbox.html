@@ -1,20 +1,129 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 
-    <link rel="stylesheet" href="">
+    <link rel="stylesheet" href="displayflexbox.css">
 </head>
+
 <body>
-    
+
+    <header>
+
+    </header>
+
     <h1>Explicando, Exemplificando e dismistificando Display Flexbox</h1>
 
-    <div id="container-divs"></div>
+    <p>Quando inserimos um elemento HTML, por padrão eles vêm com um display do tipo <strong>inline</strong> ou
+        <strong>block</strong>. O display inline ocupa apenas o espaço
+        necessário na horizontal, enquanto o display block ocupa toda a linha horizontal e o espaço vertical necessário
+        para seu conteúdo.</p>
+
+    <p>Isso causa um problema: ao inserirmos múltiplos elementos dentro de um container, eles não se distribuem de forma
+        controlada. Por exemplo, em uma div pai de 300px,
+        ao inserirmos 8 divs filhas de 50px cada uma (total 400px), elas <strong>transbordarão horizontalmente</strong>
+        ou quebrarão a linha. O Flexbox resolve esse problema
+        permitindo distribuir e alinhar elementos de forma eficiente.</p>
+
+    <p>Obs.: Nesse caso os elementos estõ sobreescrevendo a div pai pois ela está settada com uma altura fixa de 300px,
+        em outros cenários aonde a altura dessa div pai não foi settada,
+        ela normalmente se ajustaria ao conteúdo.</p>
+
+    <div id="container-exemplo-1">
+
+        <label for="width-input">Digite o valor que você deseja para a largura do container:</label>
+        <input type="number" id="width-input" name="width-input" placeholder="Digite a largura do container em px">
+        <button onclick="atualizarLargura()">Atualizar Largura</button>
+
+        <div id="container-display-default">
+
+            <div class="flexbox-exemplo">1</div>
+            <div class="flexbox-exemplo">2</div>
+            <div class="flexbox-exemplo">3</div>
+            <div class="flexbox-exemplo">4</div>
+            <div class="flexbox-exemplo">5</div>
+            <div class="flexbox-exemplo">6</div>
+            <div class="flexbox-exemplo">7</div>
+            <div class="flexbox-exemplo">8</div>
+
+        </div>
+
+    </div>
+
+    <p>antes de demonstrar o Flexbox, abaixo segue o mesmo exemplo porém utlizando o span como elemento pai. Perceba que
+        por mais que possuam as mesmas características do display block
+        que criamos anteriormente, eles não se comportam da mesma forma ao serem inseridos dentro de um container,
+        ocupando o minimo de espaço possíel para o elemento filho inserido
+        dentro delas e se você redimensionar a tela, eles se ajustarão automaticamente para se manterem dentro da sua
+        div.</p>
+
+    <div id="container-exemplo-2">
+
+        <div id="container-display-default">
+            <span class="spanbox-exemplo">1</span>
+            <span class="spanbox-exemplo">2</span>
+            <span class="spanbox-exemplo">3</span>
+            <span class="spanbox-exemplo">4</span>
+            <span class="spanbox-exemplo">5</span>
+            <span class="spanbox-exemplo">6</span>
+            <span class="spanbox-exemplo">7</span>
+            <span class="spanbox-exemplo">8</span>
+            <span class="spanbox-exemplo">9</span>
+            <span class="spanbox-exemplo">10</span>
+            <span class="spanbox-exemplo">11</span>
+            <span class="spanbox-exemplo">12</span>
+            <span class="spanbox-exemplo">13</span>
+            <span class="spanbox-exemplo">14</span>
+            <span class="spanbox-exemplo">15</span>
+            <span class="spanbox-exemplo">16</span>
+            <span class="spanbox-exemplo">17</span>
+            <span class="spanbox-exemplo">18</span>
+            <span class="spanbox-exemplo">19</span>
+            <span class="spanbox-exemplo">20</span>
+            <span class="spanbox-exemplo">21</span>
+            <span class="spanbox-exemplo">22</span>
+            <span class="spanbox-exemplo">23</span>
+            <span class="spanbox-exemplo">24</span>
+            <span class="spanbox-exemplo">25</span>
+            <span class="spanbox-exemplo">26</span>
+            <span class="spanbox-exemplo">27</span>
+            <span class="spanbox-exemplo">28</span>
+            <span class="spanbox-exemplo">29</span>
+            <span class="spanbox-exemplo">30</span>
+        </div>
+
+    </div>
+
+    <div id="container-exemplo">
+        <div id="container-display-flexbox">
+
+            <div class="flexbox-exemplo">1</div>
+            <div class="flexbox-exemplo">2</div>
+            <div class="flexbox-exemplo">3</div>
+            <div class="flexbox-exemplo">4</div>
+            <div class="flexbox-exemplo">5</div>
+            <div class="flexbox-exemplo">6</div>
+            <div class="flexbox-exemplo">7</div>
+            <div class="flexbox-exemplo">8</div>
+
+        </div>
+
+    </div>
 
 
     <p>LucasGPT is human. It can make mistakes, so double-check it. ಥ_ಥ</p>
-    
+
+    <script>
+        function atualizarLargura() {
+            let larguraInput = document.getElementById('width-input');
+            document.getElementById('container-display-default').style.width = larguraInput.value + 'px';
+        }
+
+    </script>
+
 </body>
+
 </html>
